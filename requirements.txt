@@ -5,5 +5,5 @@ protobuf
 requests
 pytz
 nyct_gtfs==2.0.0
-vercel_blob
+vercel_blob==0.4.2
 cryptography

@@ -36,7 +36,9 @@ from findmy.reports import (
 )
 
 BLOB_PATH   = "account.json"
-BLOB_BASE_URL   = os.getenv("VERCEL_BLOB_STORE_URL")
+# Vercel project sets BLOB_BASE_URL; VERCEL_BLOB_STORE_URL was never set, so the
+# saved Apple session was never found and every run did a full login.
+BLOB_BASE_URL   = os.getenv("BLOB_BASE_URL") or os.getenv("VERCEL_BLOB_STORE_URL")
 BLOB_URL    = f"{BLOB_BASE_URL}/{BLOB_PATH}"
 
 FERNET_KEY  = os.environ["BLOB_KEY"].encode()
