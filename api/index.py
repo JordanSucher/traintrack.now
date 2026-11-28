@@ -60,6 +60,10 @@ class handler(BaseHTTPRequestHandler):
         beaconIds = json.loads(os.environ.get("BEACON_IDS", "[]"))
 
         try:
+            # Fetch from Apple first (login/2FA can be slow) so the Neon
+            # compute isn't held awake while we wait on the network.
+            all_reports = fetch_reports(beaconIds)
+
             #Connect to DB once, outside the loop
             conn = psycopg2.connect(
                 host=os.environ.get("PGHOST"),
@@ -80,8 +84,6 @@ class handler(BaseHTTPRequestHandler):
             #Create a fetch record
             cur.execute("INSERT INTO \"GtfsFetch\" (\"feedName\", \"fetchTime\", \"feedTimestamp\") VALUES (%s, %s, %s) RETURNING id", ("G", "now()", "now()"))
             fetch_id = cur.fetchone()[0]
-
-            all_reports = fetch_reports(beaconIds)
 
 
             # for each beacon, get reports and push to DB

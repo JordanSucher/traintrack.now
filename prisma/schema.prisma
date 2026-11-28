@@ -11,7 +11,7 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      = "postgres://neondb_owner:npg_jTicV4s5Nxpr@ep-solitary-boat-a5alpc8h-pooler.us-east-2.aws.neon.tech/neondb?sslmode=require"
+  url      = env("DATABASE_URL")
 }
 
 // Record of each time we fetch the GTFS data
@@ -84,5 +84,5 @@ model BeaconTripMapping {
   // Relation to the fetch record
   fetch GtfsFetch @relation(fields: [fetchId], references: [id])
 
-
+  @@index([beaconId, latestBeaconReport(sort: Desc)])
 }
