@@ -2,7 +2,7 @@
     "crons": [
         {
             "path": "/api/index.py",
-            "schedule": "*/13 * * * *"
+            "schedule": "*/20 * * * *"
         }
     ]
 }
